@@ -57,7 +57,7 @@ az keyvault certificate import --vault-name keyv4ult --name test-ecdh --password
 ```bash
 openssl rand -base64 14
 ```
-# Certificates Jungle
+# The Certificate Jungle
 File extensions can be (very) loosely seen as a type system.
 ## PEM
 pem stands for PEM, Privacy Enhanced Mail; it simply indicates a base64 encoding with header and footer lines. Mail traditionally only handles text, not binary which most cryptographic data is, so some kind of encoding is required to make the contents part of a mail message itself (rather than an encoded attachment). The contents of the PEM are detailed in the header and footer line - .pem itself doesn't specify a data type - just like .xml and .html do not specify the contents of a file, they just specify a specific encoding;
