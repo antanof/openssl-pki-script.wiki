@@ -29,7 +29,7 @@ Print your KEK:
 openssl base64 -in dkek-share-1.pbe
 ```
 
-### You can create:
+### HSM2 Model :
 * Cryptographic algorithms:
 > RSA, ECC, AES
 * Key lengths:
@@ -44,3 +44,8 @@ openssl base64 -in dkek-share-1.pbe
 > RFC 5639: brainpoolP192r1, brainpoolP224r1, brainpoolP256r1, brainpoolP320r1, brainpoolP384r1, brainpoolP512r1
 * Hash algorithms:
 > SHA-1, SHA-256, SHA-384, SHA-512,internal and external hashing supported
+
+### Create a key:
+```bash
+pkcs11-tool --module opensc-pkcs11.so -l --keypairgen --key-type EC:prime256v1 --id 20 --label "HSM EC User Key"
+```
