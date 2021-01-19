@@ -9,7 +9,7 @@ sc-hsm-tool --create-dkek-share dkek-share-1.pbe
 
 When initialize the hsm with KEK:
 ```bash
-sc-hsm-tool --initialize --so-pin 3537363231383830 --pin <your_pin> --dkek-shares 1
+sc-hsm-tool --initialize --so-pin 3537363231383830 --pin '<your_pin>' --dkek-shares 1
 ```
 You can have more than 1 dkek shares.
 
