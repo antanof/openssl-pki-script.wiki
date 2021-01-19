@@ -1,6 +1,9 @@
 # Nitrokey
 
-Install opensc on your system
+Install opensc on your system and verify:
+```bash
+opensc-tool --list-readers
+```
 
 Initialize KEK:
 ```bash
