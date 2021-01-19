@@ -1,0 +1,23 @@
+# Nitrokey
+
+Install opensc on your system
+
+Initialize KEK:
+```bash
+sc-hsm-tool --create-dkek-share dkek-share-1.pbe
+```
+
+When initialize the hsm with KEK:
+```bash
+sc-hsm-tool --initialize --so-pin 3537363231383830 --pin <your_pin> --dkek-shares 1
+```
+You can have more than 1 dkek shares.
+
+Import your KEK in the HSM:
+```bash
+sc-hsm-tool --import-dkek-share dkek-share-1.pbe
+```
+Print your KEK:
+```bash
+openssl base64 -in dkek-share-1.pbe
+```
