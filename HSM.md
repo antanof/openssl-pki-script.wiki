@@ -37,6 +37,8 @@ openssl base64 -in dkek-share-1.pbe
 * Padding/Variants:
 > RSAES-OAEP, RSAES-PKCS1-v1_5,RSASSA-PSS, RSASSA-PKCS1-v1_5, ECDH, ECDH withHMAC KDF, ECDSA
 * Elliptic curves:
-> SECG / NIST P-192, P-256, P-384, P-521(secp192r1/prime192v1, secp256r1/prime256v1,secp384r1/prime384v1,secp521r1/prime521v1);Bitcoin Koblitz curve:secp192k1, secp256k1, secp384k1,secp521k1; RFC 5639:brainpoolP192r1, brainpoolP224r1,brainpoolP256r1,brainpoolP320r1,brainpoolP384r1, brainpoolP512r1
+** SECG / NIST P-192, P-256, P-384, P-521(secp192r1/prime192v1, secp256r1/prime256v1,secp384r1/prime384v1,secp521r1/prime521v1);
+** Bitcoin Koblitz curve:secp192k1, secp256k1, secp384k1,secp521k1;
+** RFC 5639:brainpoolP192r1, brainpoolP224r1,brainpoolP256r1,brainpoolP320r1,brainpoolP384r1, brainpoolP512r1
 * Hash algorithms:
 > SHA-1, SHA-256, SHA-384, SHA-512,internal and external hashing supported
