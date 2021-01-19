@@ -65,5 +65,7 @@ ssh -I opensc-pkcs11.so user@X.X.X.X
 
 Remove object:
 ```bash
-pkcs11-tool --module opensc-pkcs11.so --login --pin 648219 --delete-object --type privkey --id 30
+pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object --type cert --id 30
+pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object --type privkey --id 30
+pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object --type data --label "HSM SSH Key"
 ```
