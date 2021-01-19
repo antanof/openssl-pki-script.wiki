@@ -49,3 +49,6 @@ openssl base64 -in dkek-share-1.pbe
 ```bash
 pkcs11-tool --module opensc-pkcs11.so -l --keypairgen --key-type EC:prime256v1 --id 20 --label "HSM EC User Key"
 ```
+```bash
+pkcs11-tool --module opensc-pkcs11.so --login --pin '<648219>' --keypairgen --key-type rsa:4096 --id 30 --label "HSM SSH Key"
+```
