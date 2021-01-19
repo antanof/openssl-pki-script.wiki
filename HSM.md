@@ -15,6 +15,10 @@ When initialize the hsm with KEK:
 sc-hsm-tool --initialize --so-pin 3537363231383830 --pin '<your_pin>' --dkek-shares 1
 ```
 You can have more than 1 dkek share (for ex. --dkek-shares 2 => dkek-share-1.pbe, dkek-share-2.pbe)
+The card is not initialized yet if you enabled DKEK shares. You can check how many DKEK shares need to be imported using the below command:
+```bash
+sc-hsm-tool
+```
 
 Import your KEK in the HSM:
 ```bash
