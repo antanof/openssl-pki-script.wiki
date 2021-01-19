@@ -50,5 +50,20 @@ openssl base64 -in dkek-share-1.pbe
 pkcs11-tool --module opensc-pkcs11.so -l --keypairgen --key-type EC:prime256v1 --id 20 --label "HSM EC User Key"
 ```
 ```bash
-pkcs11-tool --module opensc-pkcs11.so --login --pin '<648219>' --keypairgen --key-type rsa:4096 --id 30 --label "HSM SSH Key"
+pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --keypairgen --key-type rsa:4096 --id 30 --label "HSM SSH Key"
+```
+Read last key:
+```bash
+pkcs15-tool --read-ssh-key 30
+```
+Using SSH:
+```bash
+ssh -o "PKCS11Provider opensc-pkcs11.so" user@X.X.X.X
+or
+ssh -I opensc-pkcs11.so user@X.X.X.X
+```
+
+Remove object:
+```bash
+pkcs11-tool --module opensc-pkcs11.so --login --pin 648219 --delete-object --type privkey --id 30
 ```
