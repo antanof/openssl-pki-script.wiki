@@ -80,3 +80,16 @@ list objects in token
 ```bash
 p11tool --login --list-all "pkcs11:model=PKCS%2315%20emulated;manufacturer=www.CardContact.de;serial=DENK6548798;token=SmartCard-HSM%20%28UserPIN%29"
 ```
+Create a root CA with a private key (URI reference)
+```bash
+openssl req -new -x509 -days 7300 -sha256 -extensions v3_ca -engine pkcs11 -keyform engine -key " pkcs11:model=PKCS%2315%20emulated;manufacturer=www.CardContact.de;serial=DENK0103274;token=SmartCard-HSM%20%28UserPIN%29;id=%14;object=Private%20Key;type=private " -out /root/ca/root.crt
+```
+Generate an intermediate CA
+```bash
+openssl ca -config /root/ca/openssl.cnf -extensions v3_intermediate_ca -days 3650 -notext -md sha256 -engine pkcs11 -keyform engine -keyfile "pkcs11:model=PKCS%2315%20emulated;manufacturer=www.CardContact.de;serial=DENK0101954;token=SmartCard-HSM%20%28UserPIN%29;id=%12;object=Private%20Key;type=private" -in intermediate.csr.pem -out intermediate.cert.pem
+```
+and finaly a Client Certificates from the intermediate certificate authority
+```bash
+openssl req -new -newkey rsa:2048 -nodes -keyout server.key -out server.csr
+openssl ca -config /root/ca/intermediate/openssl.cnf -extensions server_cert -days 375 -notext -md sha256 -in server.csr -out clientcert.pem
+```
