@@ -69,3 +69,14 @@ pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object
 pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object --type privkey --id 30
 pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object --type data --label "HSM SSH Key"
 ```
+
+### PKI
+list tokens
+```bash
+p11tool --list-tokens
+```
+
+list objects in token
+```bash
+p11tool --login --list-all "pkcs11:model=PKCS%2315%20emulated;manufacturer=www.CardContact.de;serial=DENK6548798;token=SmartCard-HSM%20%28UserPIN%29"
+```
