@@ -1,4 +1,4 @@
-# Nitrokey
+# Nitrokey HSM 2
 
 Install opensc on your system and verify:
 ```bash
