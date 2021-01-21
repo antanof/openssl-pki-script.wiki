@@ -105,4 +105,18 @@ decrypt:
 ```bash
 pkcs15-crypt --decipher --key 30 --input smallfile.pkcs1 --pkcs1 --raw > smallfile
 ```
+### SECRETS
 
+You can write secrets in your HSM:
+
+```bash
+pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --write-object ~/tmp/file_with_your_secret --type data --id 5 --label 'my-pass' --private
+```
+to read the secret:
+```bash
+pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --read-object --type data --label 'my-pass'
+```
+delete your secret:
+```bash
+pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object --type data --application-label my-pass
+```
