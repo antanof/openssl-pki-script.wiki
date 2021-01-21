@@ -28,6 +28,7 @@ Print your KEK:
 ```bash
 openssl base64 -in dkek-share-1.pbe
 ```
+
 ### Change PIN & SO-PIN
 ```bash
 pkcs11-tool --login --pin 648219 --change-pin --new-pin 123456
@@ -36,6 +37,10 @@ pkcs11-tool --login --pin 648219 --change-pin --new-pin 123456
 pkcs11-tool --module /usr/local/lib/opensc-pkcs11.so --login --login-type so --so-pin 3537363231383830 --change-pin --new-pin 0123456789012345
 ```
 
+### DUMP
+```bash
+pkcs15-tool --dump
+```
 
 ### HSM2 Model :
 * Cryptographic algorithms:
