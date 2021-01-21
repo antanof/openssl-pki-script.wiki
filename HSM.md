@@ -5,7 +5,7 @@ Install opensc on your system and verify:
 opensc-tool --list-readers
 ```
 
-Initialize KEK:
+Initialize DKEK:
 ```bash
 sc-hsm-tool --create-dkek-share dkek-share-1.pbe
 ```
