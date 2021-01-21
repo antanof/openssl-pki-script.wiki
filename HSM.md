@@ -93,3 +93,16 @@ and finaly a Client Certificates from the intermediate certificate authority
 openssl req -new -newkey rsa:2048 -nodes -keyout server.key -out server.csr
 openssl ca -config /root/ca/intermediate/openssl.cnf -extensions server_cert -days 375 -notext -md sha256 -in server.csr -out clientcert.pem
 ```
+
+### ENCRYPTION
+
+```bash
+pkcs15-tool --read-public-key 30 > publickey.pem
+openssl rsautl -inkey publickey.pem -pubin -encrypt -pkcs -in smallfile -out smallfile.pkcs1
+```
+
+decrypt:
+```bash
+pkcs15-crypt --decipher --key 30 --input smallfile.pkcs1 --pkcs1 --raw > smallfile
+```
+
