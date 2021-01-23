@@ -29,7 +29,7 @@ Print your KEK:
 openssl base64 -in dkek-share-1.pbe
 ```
 
-### Change PIN & SO-PIN
+### PIN & SO-PIN
 ```bash
 pkcs11-tool --login --pin 648219 --change-pin --new-pin 123456
 ```
