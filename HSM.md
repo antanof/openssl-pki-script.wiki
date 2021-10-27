@@ -129,6 +129,10 @@ to read the secret:
 ```bash
 pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --read-object --type data --label 'my-pass'
 ```
+to list the secrets:
+```bash
+pkcs11-tool --list-objects --type data --login
+```
 delete your secret:
 ```bash
 pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object --type data --application-label my-pass
