@@ -1,4 +1,4 @@
-# Commons Operation
+# Commons Operations
 ## Private Key
 ### Create DSA private key
 ```bash
