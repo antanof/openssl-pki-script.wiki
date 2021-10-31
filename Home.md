@@ -1,6 +1,6 @@
 # Table of contents
 1. [OpenSSL](https://github.com/antanof/openssl-pki-script/wiki/OpenSSL)
-    1. [Commons Operations](https://github.com/antanof/openssl-pki-script/wiki/OpenSSL#private-key)
+    1. [Commons Operations](https://github.com/antanof/openssl-pki-script/wiki/OpenSSL#commons-operations)
         * [Private Keys](https://github.com/antanof/openssl-pki-script/wiki/OpenSSL#private-key)
         * [Certificates](https://github.com/antanof/openssl-pki-script/wiki/OpenSSL#certificate)
         * [With Azure Key Vault](https://github.com/antanof/openssl-pki-script/wiki/OpenSSL#import-to-azure-key-vault)
