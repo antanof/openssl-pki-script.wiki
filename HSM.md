@@ -82,10 +82,10 @@ ssh -I opensc-pkcs11.so user@X.X.X.X
 ```
 Create a key with libsc-hsm-pkcs11.so (sc-hsm-embedded)
 ```bash
-pkcs11-tool --module /usr/local/lib/libsc-hsm-pkcs11.so --login --pin $PIN --keygen --key-type AES:24 --id 50 --label "AES Matt Key"
+pkcs11-tool --module /usr/local/lib/libsc-hsm-pkcs11.so --login --pin $PIN --keygen --key-type AES:32 --id 50 --label "AES Matt Key"
 Using slot 0 with a present token (0x1)
 Key generated:
-Secret Key Object; AES length 24
+Secret Key Object; AES length 32
   label:      AES Matt Key
   ID:         50
   Usage:      encrypt, decrypt
@@ -98,6 +98,7 @@ Remove object:
 pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object --type cert --id 30
 pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object --type privkey --id 30
 pkcs11-tool --module opensc-pkcs11.so --login --pin '<your_pin>' --delete-object --type data --label "HSM SSH Key"
+pkcs11-tool --module libsc-hsm-pkcs11.so --login --pin '<your_pin>' --delete-object --type secrkey --id 50
 ```
 
 ### PKI
