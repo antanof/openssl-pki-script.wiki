@@ -82,7 +82,7 @@ ssh -I opensc-pkcs11.so user@X.X.X.X
 ```
 Create a key with libsc-hsm-pkcs11.so (sc-hsm-embedded)
 ```bash
-pkcs11-tool --module /usr/local/lib/libsc-hsm-pkcs11.so --login --pin $PIN --keygen --key-type AES:32 --id 50 --label "AES Matt Key"
+pkcs11-tool --module /usr/local/lib/libsc-hsm-pkcs11.so --login --pin $PIN --keygen --key-type AES:32 --id 50 --label "AES Matt Key" --mechanism AES-KEY-GEN
 Using slot 0 with a present token (0x1)
 Key generated:
 Secret Key Object; AES length 32
