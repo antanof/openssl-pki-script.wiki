@@ -10,6 +10,11 @@ Initialize DKEK:
 sc-hsm-tool --create-dkek-share dkek-share-1.pbe
 ```
 
+NOTE: With sc-hsm-embedded
+You can compile in order to avoid libsc-hsm-pkcs11.so
+See [sc-hsm-embedded repo](https://github.com/CardContact/sc-hsm-embedded/tree/master)
+
+
 When initialize the hsm with KEK:
 ```bash
 sc-hsm-tool --initialize --so-pin 3537363231383830 --pin 648219 --dkek-shares 1
@@ -75,6 +80,18 @@ ssh -o "PKCS11Provider opensc-pkcs11.so" user@X.X.X.X
 or
 ssh -I opensc-pkcs11.so user@X.X.X.X
 ```
+Create a key with libsc-hsm-pkcs11.so (sc-hsm-embedded)
+```bash
+pkcs11-tool --module /usr/local/lib/libsc-hsm-pkcs11.so --login --pin $PIN --keygen --key-type AES:24 --id 50 --label "AES Matt Key"
+Using slot 0 with a present token (0x1)
+Key generated:
+Secret Key Object; AES length 24
+  label:      AES Matt Key
+  ID:         50
+  Usage:      encrypt, decrypt
+  Access:     sensitive, always sensitive, never extractable, local
+```
+
 
 Remove object:
 ```bash
